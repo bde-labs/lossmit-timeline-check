@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Runs the tests and the CLI on the made-up samples. Offline, no file writes.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m lossmit_timeline_check samples/clean.json samples/no-protection.json samples/due-on-sale.json > /dev/null
+for f in ack-thanksgiving eval-and-response early-filing sale-hold missing-notices; do
+  set +e
+  python3 -B -m lossmit_timeline_check "samples/$f.json" > /dev/null
+  code=$?
+  set -e
+  if [ "$code" -ne 1 ]; then
+    echo "check: samples/$f.json exited $code, expected 1" >&2
+    exit 1
+  fi
+done
+for line in "Not legal advice." "treated as a business day" "The hold flags carry no date" "made-up" "with or without a \`first_filing\` date" "A missing notice is a warning"; do
+  if ! grep -qF "$line" README.md; then
+    echo "check: README.md lacks: $line" >&2
+    exit 1
+  fi
+done
+echo "check: OK"
