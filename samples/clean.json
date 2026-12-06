@@ -1,0 +1,15 @@
+{
+  "oldest_unpaid_due_date": "2025-11-01",
+  "events": {
+    "application_received": "2026-02-20",
+    "ack_notice": "2026-02-24",
+    "application_complete": "2026-03-02",
+    "complete_notice": "2026-03-05",
+    "evaluation_notice": "2026-03-25",
+    "offer_notice": "2026-03-25",
+    "appeal_deadline_stated": "2026-04-08",
+    "borrower_response_deadline_stated": "2026-04-08",
+    "sale_date": "2026-06-01",
+    "all_options_rejected": true
+  }
+}
